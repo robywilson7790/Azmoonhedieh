@@ -1,0 +1,1288 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون زمان‌دار درس پنجم هدیه‌های آسمان - شتربان با ایمان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b3b5f;
+      --secondary: #0f766e;
+      --gold: #b8891e;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --correct-bg: #e6f7ef;
+      --correct-border: #15803d;
+      --wrong-bg: #fdecec;
+      --wrong-border: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      direction: rtl;
+    }
+
+    body {
+      font-family: "Vazirmatn", "Noto Naskh Arabic", "Droid Arabic Naskh", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      padding: 14px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    input, button, select, textarea {
+      font-family: "Vazirmatn", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #244e78 65%, var(--secondary) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 6px 18px rgba(27, 59, 95, 0.16);
+      margin-bottom: 18px;
+    }
+
+    .bismillah {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      margin-bottom: 6px;
+    }
+
+    .header-card h1 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .header-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      margin-bottom: 10px;
+    }
+
+    .teacher-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .rule-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .rule-pill strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .info-grid, .rules-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-card h1 {
+        font-size: 1.2rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .start-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .sticky-hud {
+      display: none;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .sticky-hud.active {
+      display: block;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .timer-badge.warning {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .timer-badge.danger {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      animation: pulseAlert 1s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .progress-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-area {
+      display: none;
+    }
+
+    .quiz-area.active {
+      display: block;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .question-card.unanswered-alert {
+      border-color: var(--wrong-border);
+      background: #fffafa;
+    }
+
+    .question-card.is-correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+    }
+
+    .question-card.is-wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+    }
+
+    .question-card.is-skipped {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .q-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 1px 9px;
+      border-radius: 8px;
+      margin-left: 6px;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .q-type {
+      font-size: 0.76rem;
+      color: var(--secondary);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 1px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .q-score {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .ayah-box {
+      background: #f8fafc;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0 12px;
+      text-align: center;
+    }
+
+    .ayah-arabic {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      line-height: 2;
+    }
+
+    .ayah-trans {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .options-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1.5px solid #dbe4ee;
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--secondary);
+      background: #f0fdfa;
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--secondary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .feedback-note {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feedback-note.show {
+      display: block;
+    }
+
+    .feedback-note.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback-note.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback-note.skip {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .alert-banner {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .alert-banner.show {
+      display: block;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 22px 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      min-width: 220px;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-reset {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      display: none;
+    }
+
+    .result-card {
+      display: none;
+      background: #ffffff;
+      border: 2.5px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 0 0 18px;
+      box-shadow: 0 10px 24px rgba(27, 59, 95, 0.14);
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-header h2 {
+      color: var(--primary);
+      font-size: 1.24rem;
+      margin-bottom: 4px;
+    }
+
+    .result-teacher {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    .timeout-notice {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .timeout-notice.show {
+      display: block;
+    }
+
+    .result-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .result-score-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .big-score {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--secondary);
+    }
+
+    .stats-mini {
+      font-size: 0.9rem;
+      line-height: 1.85;
+      text-align: right;
+    }
+
+    .shad-tip {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 18px 0 10px;
+    }
+
+    .print-student-row {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0;
+        font-size: 11pt;
+      }
+      .sticky-hud,
+      .actions-bar,
+      .start-actions,
+      .rules-grid,
+      .alert-banner,
+      .shad-tip,
+      #startCard {
+        display: none !important;
+      }
+      .quiz-area {
+        display: block !important;
+      }
+      .print-student-row {
+        display: flex !important;
+        justify-content: space-between;
+        border: 1px solid #000000;
+        padding: 8px 12px;
+        margin-bottom: 12px;
+        font-size: 10.5pt;
+        font-weight: 700;
+      }
+      .header-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        padding: 10px !important;
+        margin-bottom: 10px !important;
+      }
+      .teacher-badge {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      .card, .question-card, .result-card, .ayah-box {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .q-num, .q-type, .grade-pill {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+      }
+      .option-label, .result-meta, .result-score-box {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="bismillah">به نام خداوند بخشنده مهربان</div>
+      <h1>آزمون درس پنجم هدیه‌های آسمان (شتربان با ایمان)</h1>
+      <div class="header-subtitle">پایه ششم ابتدایی — صفحات ۳۱ تا ۳۶ کتاب درسی (نسخه شیعه)</div>
+      <div class="teacher-badge">یحیائی آموزگار پایه ششم-دبستان همت ۲</div>
+    </header>
+
+    <div class="print-student-row">
+      <span>نام و نام خانوادگی: .........................................</span>
+      <span>کلاس: ...................</span>
+      <span>تاریخ: ...................</span>
+      <span>زمان: ۱۰ دقیقه</span>
+    </div>
+
+    <section class="card" id="startCard">
+      <div class="rules-grid">
+        <div class="rule-pill">
+          <strong>۱۰ دقیقه</strong>
+          زمان محدود آزمون
+        </div>
+        <div class="rule-pill">
+          <strong>۱۰ سوال (۲۰ نمره)</strong>
+          چهارگزینه‌ای، صحیح/غلط و تطبیقی
+        </div>
+        <div class="rule-pill">
+          <strong>ترتیب تصادفی</strong>
+          سوالات و گزینه‌ها برای هر نفر متفاوت است
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="field">
+          <label for="studentName">نام و نام خانوادگی دانش‌آموز (الزامی):</label>
+          <input type="text" id="studentName" placeholder="نام و نام خانوادگی خود را بنویسید...">
+        </div>
+        <div class="field">
+          <label for="studentClass">کلاس (الزامی):</label>
+          <input type="text" id="studentClass" placeholder="مثلاً ششم ۱">
+        </div>
+      </div>
+
+      <div class="alert-banner" id="startAlert"></div>
+
+      <div class="start-actions">
+        <button type="button" class="btn btn-primary" id="startBtn">شروع آزمون (آغاز شمارش معکوس)</button>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">چاپ برگه سیاه‌وسفید</button>
+      </div>
+    </section>
+
+    <div class="sticky-hud" id="stickyHud">
+      <div class="hud-top">
+        <div class="timer-badge" id="timerBadge">
+          <span>زمان باقی‌مانده:</span>
+          <span id="timerDisplay">۱۰:۰۰</span>
+        </div>
+        <div class="progress-label" id="progressText">۰ از ۱۰ سوال پاسخ داده شده</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="alert-banner" id="quizAlert"></div>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-header">
+        <h2>کارنامه آزمون درس پنجم — شتربان با ایمان</h2>
+        <div class="result-teacher">یحیائی آموزگار پایه ششم-دبستان همت ۲</div>
+      </div>
+      <div class="timeout-notice" id="timeoutNotice">
+        زمان ۱۰ دقیقه‌ای آزمون به پایان رسید و پاسخ‌های ثبت‌شده به‌صورت خودکار تصحیح شدند.
+      </div>
+      <div class="result-meta">
+        <div><strong>دانش‌آموز:</strong> <span id="resName">-</span></div>
+        <div><strong>کلاس:</strong> <span id="resClass">-</span></div>
+        <div><strong>مدت زمان پاسخ‌گویی:</strong> <span id="resDuration">-</span></div>
+        <div><strong>زمان ثبت:</strong> <span id="resTime">-</span></div>
+        <div><strong>کد پیگیری کارنامه:</strong> <span id="resCode" style="font-family:monospace;font-weight:700;">-</span></div>
+        <div><strong>بارم کل:</strong> ۱۰ سوال (۲۰ نمره)</div>
+      </div>
+      <div class="result-score-box">
+        <div>
+          <div style="font-size:0.84rem;color:#52606d;">نمره کسب‌شده</div>
+          <div class="big-score" id="resScore">۲۰ از ۲۰</div>
+        </div>
+        <div>
+          <div style="font-size:0.84rem;color:#52606d;margin-bottom:4px;">مقیاس توصیفی</div>
+          <div class="grade-pill" id="resGrade">خیلی خوب</div>
+        </div>
+        <div class="stats-mini">
+          <div>پاسخ درست: <strong id="resCorrect" style="color:#15803d;">۰</strong></div>
+          <div>پاسخ نادرست: <strong id="resWrong" style="color:#b91c1c;">۰</strong></div>
+          <div>بی‌پاسخ: <strong id="resSkipped" style="color:#b45309;">۰</strong></div>
+        </div>
+      </div>
+      <div class="shad-tip">
+        پسر گل! از همین کادر کارنامه اسکرین‌شات بگیر و در پیام‌رسان شاد برای آقای یحیائی ارسال کن. پاسخ‌های درست را هم در پایین مرور کن.
+      </div>
+    </section>
+
+    <div class="quiz-area" id="quizArea">
+      <form id="quizForm" novalidate>
+        <div id="questionsContainer"></div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn btn-primary" id="submitBtn">پایان آزمون و مشاهده کارنامه</button>
+          <button type="button" class="btn btn-reset" id="resetBtn">آزمون مجدد (با ترتیب جدید سوالات)</button>
+          <button type="button" class="btn btn-secondary" onclick="window.print()">چاپ برگه سیاه‌وسفید</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="footer-note">
+      تهیه شده بر اساس کتاب هدیه‌های آسمان پایه ششم — یحیائی آموزگار پایه ششم-دبستان همت ۲
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const EXAM_DURATION_SECONDS = 10 * 60;
+
+      const questionBank = [
+        {
+          id: "q1",
+          typeLabel: "چهارگزینه‌ای",
+          layout: "list",
+          shuffleOptions: true,
+          text: "صفوان چه شغلی داشت و از یاران کدام امام بزرگوار بود؟",
+          options: [
+            { id: "a", text: "شتربان بود (کرایه دادن شتر به مسافران) و از یاران امام کاظم (علیه‌السلام) بود." },
+            { id: "b", text: "بازرگان بود و از یاران امام صادق (علیه‌السلام) بود." },
+            { id: "c", text: "کشاورز بود و از یاران امام رضا (علیه‌السلام) بود." },
+            { id: "d", text: "مأمور دربار بود و در زمان بنی‌امیه زندگی می‌کرد." }
+          ],
+          correct: "a",
+          explain: "صفوان شتربان بود و از یاران امام کاظم (علیه‌السلام) به شمار می‌رفت. (صفحه ۳۱ کتاب)"
+        },
+        {
+          id: "q2",
+          typeLabel: "چهارگزینه‌ای",
+          layout: "list",
+          shuffleOptions: true,
+          text: "هارون عباسی از رفتن به سفر حج با درباریانش چه هدفی داشت؟",
+          options: [
+            { id: "a", text: "انجام عبادت خالصانه و جبران ستم‌های گذشته" },
+            { id: "b", text: "با سفر حج فریب‌کارانه خود را فردی دین‌دار نشان دهد." },
+            { id: "c", text: "کمک به مسافران و شتربانان فقیر در مسیر مکه" },
+            { id: "d", text: "همراهی و دوستی با یاران امام کاظم (علیه‌السلام)" }
+          ],
+          correct: "b",
+          explain: "هارون می‌خواست با سفر حج فریب‌کارانه خود را فردی دین‌دار نشان دهد. (صفحه ۳۱ کتاب)"
+        },
+        {
+          id: "q3",
+          typeLabel: "چهارگزینه‌ای",
+          layout: "list",
+          shuffleOptions: true,
+          text: "صفوان پس از شنیدن هشدار مهم امام کاظم (علیه‌السلام) چه تصمیمی گرفت؟",
+          options: [
+            { id: "a", text: "فقط تعداد کمی از شترانش را به مأمور هارون کرایه داد." },
+            { id: "b", text: "شرط گذاشت که کرایه شترها را پیش از سفر دریافت کند." },
+            { id: "c", text: "برای نجات از ننگ یاری کردن ستمگر، همه شترانش را فروخت تا به هارون کرایه ندهد." },
+            { id: "d", text: "شتران را بدون گرفتن کرایه در اختیار کاروان حج گذاشت." }
+          ],
+          correct: "c",
+          explain: "صفوان برای نجات از ننگ یاری کردن ستمگر، همه شترانش را فروخت تا به هارون کرایه ندهد. (صفحه ۳۲ کتاب)"
+        },
+        {
+          id: "q4",
+          typeLabel: "چهارگزینه‌ای",
+          layout: "list",
+          shuffleOptions: true,
+          text: "بر اساس متن درس، معنای دقیق «تولّی» و «تبرّی» در کدام گزینه آمده است؟",
+          options: [
+            { id: "a", text: "تولّی یعنی بیزاری از دشمنان خدا، و تبرّی یعنی دوستی با مؤمنان." },
+            { id: "b", text: "تولّی یعنی دوست داشتن مؤمنان (دوستان خدا)، و تبرّی یعنی دشمن داشتن و بیزاری جستن از کافران ستمکار (دشمنان خدا)." },
+            { id: "c", text: "تولّی یعنی انجام معامله پرسود، و تبرّی یعنی دوری از سفر." },
+            { id: "d", text: "هر دو به معنای مهربانی با همه انسان‌ها بدون استثنا است." }
+          ],
+          correct: "b",
+          explain: "تولّی یعنی دوستی با مؤمنان (دوستان خدا) و تبرّی یعنی دشمنی و بیزاری از کافران ستمکار (دشمنان خدا). (صفحه ۳۳ کتاب)"
+        },
+        {
+          id: "q5",
+          typeLabel: "صحیح و غلط",
+          layout: "row",
+          shuffleOptions: false,
+          text: "صفوان در ابتدا با خود فکر می‌کرد چون هارون شتران را برای زیارت خانه خدا می‌خواهد و حج عبادت ارزشمندی است، کرایه دادن شتر به او اشکالی ندارد.",
+          options: [
+            { id: "true", text: "صحیح" },
+            { id: "false", text: "غلط" }
+          ],
+          correct: "true",
+          explain: "صحیح — صفوان ابتدا چنین تصوری داشت تا اینکه امام کاظم (ع) او را نسبت به راضی بودن به زنده ماندن ستمگر آگاه کردند. (صفحه ۳۲ کتاب)"
+        },
+        {
+          id: "q6",
+          typeLabel: "صحیح و غلط",
+          layout: "row",
+          shuffleOptions: false,
+          text: "حضرت ابراهیم (علیه‌السلام) وقتی فهمید سرپرستش بت‌پرست است و حاضر نیست از کار خود دست بردارد، همچنان با او دوستی و همراهی کرد.",
+          options: [
+            { id: "true", text: "صحیح" },
+            { id: "false", text: "غلط" }
+          ],
+          correct: "false",
+          explain: "غلط — حضرت ابراهیم (ع) وقتی فهمید سرپرستش بت‌پرست است و دست از کار خود برنمی‌دارد، از او بیزاری جست. (صفحه ۳۳ کتاب)"
+        },
+        {
+          id: "q7",
+          typeLabel: "صحیح و غلط",
+          layout: "row",
+          shuffleOptions: false,
+          text: "اعلام بیزاری (تبرّی) از دولت‌های زورگو و ستمگر، موجب اتحاد و یکرنگی مسلمانان در جامعه می‌شود و آن‌ها را در برابر دشمنانشان مقاوم‌تر می‌سازد.",
+          options: [
+            { id: "true", text: "صحیح" },
+            { id: "false", text: "غلط" }
+          ],
+          correct: "true",
+          explain: "صحیح — تبرّی و اعلام بیزاری از ستمگران موجب اتحاد و یکرنگی مسلمانان و مقاومت بیشتر در برابر دشمنان می‌شود. (صفحه ۳۳ کتاب)"
+        },
+        {
+          id: "q8",
+          typeLabel: "تشخیص تولّی و تبرّی",
+          layout: "row",
+          shuffleOptions: false,
+          text: "«نخریدن کالاهای کشورهای ظالم و ستمگر و گوش ندادن به رسانه‌های فارسی‌زبان مورد حمایت دشمن» مصداق کدام مفهوم است؟",
+          options: [
+            { id: "tavalla", text: "تولّی" },
+            { id: "tabarra", text: "تبرّی" }
+          ],
+          correct: "tabarra",
+          explain: "تبرّی — نخریدن کالاهای کشورهای ظالم و گوش ندادن به رسانه‌های مورد حمایت دشمن از مصادیق تبرّی است. (صفحه ۳۴ کتاب)"
+        },
+        {
+          id: "q9",
+          typeLabel: "تشخیص تولّی و تبرّی",
+          layout: "row",
+          shuffleOptions: false,
+          text: "آیه شریفه زیر به کدام یک از این دو مفهوم اشاره می‌کند؟",
+          ayah: "« قُل لا أَسْئَلُكُم عَلَيْهِ أَجْرًا إِلَّا المَوَدَّةَ فِي القُربى »",
+          ayahTrans: "ای پیامبر به مؤمنان بگو برای رسالتم از شما پاداشی جز دوست داشتن اهل بیتم نمی‌خواهم. (سوره شوری، آیه ۲۳)",
+          options: [
+            { id: "tavalla", text: "تولّی" },
+            { id: "tabarra", text: "تبرّی" }
+          ],
+          correct: "tavalla",
+          explain: "تولّی — این آیه به دوست داشتن اهل بیت پیامبر (ص) که از مهم‌ترین مصادیق تولّی است اشاره دارد. (صفحه ۳۵ کتاب)"
+        },
+        {
+          id: "q10",
+          typeLabel: "تشخیص تولّی و تبرّی",
+          layout: "row",
+          shuffleOptions: false,
+          text: "آیه شریفه زیر به کدام یک از این دو مفهوم اشاره می‌کند؟",
+          ayah: "« لا يَتَّخِذِ المُؤْمِنُونَ الكَافِرِينَ أَولِياءَ »",
+          ayahTrans: "افراد با ایمان نباید کافران را به دوستی خود انتخاب کنند. (سوره آل عمران، آیه ۲۸)",
+          options: [
+            { id: "tavalla", text: "تولّی" },
+            { id: "tabarra", text: "تبرّی" }
+          ],
+          correct: "tabarra",
+          explain: "تبرّی — این آیه مؤمنان را از دوستی با کافران نهی می‌کند که بیانگر مفهوم تبرّی است. (صفحه ۳۵ کتاب)"
+        }
+      ];
+
+      const persianLetters = ["الف)", "ب)", "ج)", "د)"];
+      let currentQuestions = [];
+      let remainingSeconds = EXAM_DURATION_SECONDS;
+      let timerInterval = null;
+      let examFinished = false;
+      let studentNameVal = "";
+      let studentClassVal = "";
+
+      const startCard = document.getElementById("startCard");
+      const startBtn = document.getElementById("startBtn");
+      const startAlert = document.getElementById("startAlert");
+      const stickyHud = document.getElementById("stickyHud");
+      const timerBadge = document.getElementById("timerBadge");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const progressBar = document.getElementById("progressBar");
+      const progressText = document.getElementById("progressText");
+      const quizAlert = document.getElementById("quizAlert");
+      const quizArea = document.getElementById("quizArea");
+      const questionsContainer = document.getElementById("questionsContainer");
+      const quizForm = document.getElementById("quizForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const resultCard = document.getElementById("resultCard");
+      const timeoutNotice = document.getElementById("timeoutNotice");
+
+      function toPersianDigits(num) {
+        return String(num).replace(/\d/g, function (d) {
+          return "۰۱۲۳۴۵۶۷۸۹"[Number(d)];
+        });
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function formatTime(totalSec) {
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        const mStr = mins < 10 ? "0" + mins : String(mins);
+        const sStr = secs < 10 ? "0" + secs : String(secs);
+        return toPersianDigits(mStr + ":" + sStr);
+      }
+
+      function formatDurationText(elapsedSec) {
+        const mins = Math.floor(elapsedSec / 60);
+        const secs = elapsedSec % 60;
+        if (mins === 0) return toPersianDigits(secs) + " ثانیه";
+        if (secs === 0) return toPersianDigits(mins) + " دقیقه";
+        return toPersianDigits(mins) + " دقیقه و " + toPersianDigits(secs) + " ثانیه";
+      }
+
+      function generateVerifyCode(name, score) {
+        const seed = name + "|" + score + "|" + Date.now();
+        let hash = 0;
+        for (let i = 0; i < seed.length; i++) {
+          hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+          hash |= 0;
+        }
+        return "H5-" + Math.abs(hash).toString(36).toUpperCase().slice(0, 5);
+      }
+
+      function renderQuestions(shouldShuffle) {
+        currentQuestions = shouldShuffle ? shuffleArray(questionBank) : questionBank.slice();
+        questionsContainer.innerHTML = "";
+
+        currentQuestions.forEach(function (q, index) {
+          const card = document.createElement("div");
+          card.className = "question-card";
+          card.setAttribute("data-q", q.id);
+
+          const opts = (shouldShuffle && q.shuffleOptions) ? shuffleArray(q.options) : q.options.slice();
+
+          let ayahHtml = "";
+          if (q.ayah) {
+            ayahHtml =
+              '<div class="ayah-box">' +
+                '<div class="ayah-arabic">' + q.ayah + '</div>' +
+                '<div class="ayah-trans">' + q.ayahTrans + '</div>' +
+              '</div>';
+          }
+
+          const optionsClass = q.layout === "row" ? "options-row" : "options-list";
+          let optionsHtml = '<div class="' + optionsClass + '">';
+          opts.forEach(function (opt, optIdx) {
+            const prefix = q.shuffleOptions ? (persianLetters[optIdx] + " ") : "";
+            optionsHtml +=
+              '<label class="option-label">' +
+                '<input type="radio" name="' + q.id + '" value="' + opt.id + '">' +
+                '<span>' + prefix + opt.text + '</span>' +
+              '</label>';
+          });
+          optionsHtml += '</div>';
+
+          card.innerHTML =
+            '<div class="q-header">' +
+              '<div class="q-text"><span class="q-num">' + toPersianDigits(index + 1) + '</span> ' + q.text + '</div>' +
+              '<div class="q-badges">' +
+                '<span class="q-type">' + q.typeLabel + '</span>' +
+                '<span class="q-score">۲ نمره</span>' +
+              '</div>' +
+            '</div>' +
+            ayahHtml +
+            optionsHtml +
+            '<div class="feedback-note" id="fb-' + q.id + '"></div>';
+
+          questionsContainer.appendChild(card);
+        });
+      }
+
+      function updateProgress() {
+        let answered = 0;
+        currentQuestions.forEach(function (q) {
+          if (quizForm.querySelector('input[name="' + q.id + '"]:checked')) {
+            answered++;
+          }
+        });
+        const pct = Math.round((answered / currentQuestions.length) * 100);
+        progressBar.style.width = pct + "%";
+        progressText.textContent = toPersianDigits(answered) + " از " + toPersianDigits(currentQuestions.length) + " سوال پاسخ داده شده";
+      }
+
+      function startTimer() {
+        clearInterval(timerInterval);
+        remainingSeconds = EXAM_DURATION_SECONDS;
+        timerDisplay.textContent = formatTime(remainingSeconds);
+        timerBadge.classList.remove("warning", "danger");
+
+        timerInterval = setInterval(function () {
+          remainingSeconds--;
+          if (remainingSeconds <= 0) {
+            remainingSeconds = 0;
+            timerDisplay.textContent = formatTime(0);
+            clearInterval(timerInterval);
+            finishExam(true);
+            return;
+          }
+          timerDisplay.textContent = formatTime(remainingSeconds);
+          if (remainingSeconds <= 60) {
+            timerBadge.classList.remove("warning");
+            timerBadge.classList.add("danger");
+          } else if (remainingSeconds <= 120) {
+            timerBadge.classList.add("warning");
+          }
+        }, 1000);
+      }
+
+      function finishExam(isTimeout) {
+        if (examFinished) return;
+
+        if (!isTimeout) {
+          let firstMissing = null;
+          let missingCount = 0;
+          currentQuestions.forEach(function (q) {
+            const card = document.querySelector('.question-card[data-q="' + q.id + '"]');
+            const checked = quizForm.querySelector('input[name="' + q.id + '"]:checked');
+            if (!checked) {
+              missingCount++;
+              card.classList.add("unanswered-alert");
+              if (!firstMissing) firstMissing = card;
+            } else {
+              card.classList.remove("unanswered-alert");
+            }
+          });
+
+          if (missingCount > 0) {
+            quizAlert.textContent = "هنوز به " + toPersianDigits(missingCount) + " سوال پاسخ نداده‌ای! لطفاً سوالات مشخص‌شده با کادر قرمز را کامل کن.";
+            quizAlert.classList.add("show");
+            firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+
+        examFinished = true;
+        clearInterval(timerInterval);
+        quizAlert.classList.remove("show");
+
+        let correctCount = 0;
+        let wrongCount = 0;
+        let skippedCount = 0;
+
+        currentQuestions.forEach(function (q) {
+          const card = document.querySelector('.question-card[data-q="' + q.id + '"]');
+          const checked = quizForm.querySelector('input[name="' + q.id + '"]:checked');
+          const fb = document.getElementById("fb-" + q.id);
+
+          card.classList.remove("is-correct", "is-wrong", "is-skipped", "unanswered-alert");
+          fb.classList.remove("ok", "err", "skip");
+
+          if (!checked) {
+            skippedCount++;
+            card.classList.add("is-skipped");
+            fb.classList.add("show", "skip");
+            fb.textContent = "پاسخ ندادی! پاسخ درست: " + q.explain;
+          } else if (checked.value === q.correct) {
+            correctCount++;
+            card.classList.add("is-correct");
+            fb.classList.add("show", "ok");
+            fb.textContent = "آفرین! پاسخ تو کاملاً درست بود. " + q.explain;
+          } else {
+            wrongCount++;
+            card.classList.add("is-wrong");
+            fb.classList.add("show", "err");
+            fb.textContent = "دقت کن! پاسخ درست: " + q.explain;
+          }
+        });
+
+        quizForm.querySelectorAll('input[type="radio"]').forEach(function (el) {
+          el.disabled = true;
+        });
+
+        const score = correctCount * 2;
+        const elapsed = EXAM_DURATION_SECONDS - remainingSeconds;
+
+        let grade = "نیاز به تلاش بیشتر";
+        let gradeColor = "#b91c1c";
+        if (score >= 18) {
+          grade = "خیلی خوب";
+          gradeColor = "#15803d";
+        } else if (score >= 14) {
+          grade = "خوب";
+          gradeColor = "#0f766e";
+        } else if (score >= 10) {
+          grade = "قابل قبول";
+          gradeColor = "#b8891e";
+        }
+
+        const now = new Date();
+        let timeStr = "";
+        try {
+          timeStr = now.toLocaleString("fa-IR", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (err) {
+          timeStr = now.toLocaleTimeString();
+        }
+
+        document.getElementById("resName").textContent = studentNameVal;
+        document.getElementById("resClass").textContent = studentClassVal;
+        document.getElementById("resDuration").textContent = formatDurationText(elapsed);
+        document.getElementById("resTime").textContent = timeStr;
+        document.getElementById("resCode").textContent = generateVerifyCode(studentNameVal, score);
+        document.getElementById("resScore").textContent = toPersianDigits(score) + " از ۲۰";
+
+        const gradeEl = document.getElementById("resGrade");
+        gradeEl.textContent = grade;
+        gradeEl.style.background = gradeColor;
+
+        document.getElementById("resCorrect").textContent = toPersianDigits(correctCount);
+        document.getElementById("resWrong").textContent = toPersianDigits(wrongCount);
+        document.getElementById("resSkipped").textContent = toPersianDigits(skippedCount);
+
+        if (isTimeout) {
+          timeoutNotice.classList.add("show");
+        } else {
+          timeoutNotice.classList.remove("show");
+        }
+
+        stickyHud.classList.remove("active");
+        resultCard.classList.add("show");
+        submitBtn.style.display = "none";
+        resetBtn.style.display = "inline-block";
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      renderQuestions(false);
+
+      startBtn.addEventListener("click", function () {
+        const nameInput = document.getElementById("studentName");
+        const classInput = document.getElementById("studentClass");
+        studentNameVal = nameInput.value.trim();
+        studentClassVal = classInput.value.trim();
+
+        if (!studentNameVal || !studentClassVal) {
+          startAlert.textContent = "لطفاً ابتدا «نام و نام خانوادگی» و «کلاس» خود را وارد کنید.";
+          startAlert.classList.add("show");
+          if (!studentNameVal) nameInput.focus();
+          else classInput.focus();
+          return;
+        }
+
+        startAlert.classList.remove("show");
+        examFinished = false;
+        renderQuestions(true);
+        updateProgress();
+
+        startCard.style.display = "none";
+        resultCard.classList.remove("show");
+        stickyHud.classList.add("active");
+        quizArea.classList.add("active");
+        submitBtn.style.display = "inline-block";
+        resetBtn.style.display = "none";
+
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      quizForm.addEventListener("change", function (e) {
+        if (e.target.type === "radio") {
+          const qName = e.target.name;
+          const card = document.querySelector('.question-card[data-q="' + qName + '"]');
+          if (card) {
+            card.classList.remove("unanswered-alert");
+            card.querySelectorAll(".option-label").forEach(function (lbl) {
+              lbl.classList.remove("selected");
+            });
+            e.target.closest(".option-label").classList.add("selected");
+          }
+          quizAlert.classList.remove("show");
+          updateProgress();
+        }
+      });
+
+      submitBtn.addEventListener("click", function () {
+        finishExam(false);
+      });
+
+      resetBtn.addEventListener("click", function () {
+        clearInterval(timerInterval);
+        examFinished = false;
+        resultCard.classList.remove("show");
+        quizAlert.classList.remove("show");
+        timeoutNotice.classList.remove("show");
+
+        renderQuestions(true);
+        updateProgress();
+
+        stickyHud.classList.add("active");
+        submitBtn.style.display = "inline-block";
+        resetBtn.style.display = "none";
+
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
