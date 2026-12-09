@@ -1,0 +1,677 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون مطالعات اجتماعی درس ۷ و ۸ | پایه ششم</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+<style>
+  :root {
+    --primary: #1a5f7a;
+    --primary-dark: #0d3b4d;
+    --accent: #159895;
+    --warning: #e67e22;
+    --danger: #c0392b;
+    --success: #27ae60;
+    --bg: #f7f9fc;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --border: #dce4ec;
+    --shadow: 0 4px 14px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Vazirmatn, "Tahoma", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 0 0 18px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  header .teacher {
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+  header .subtitle {
+    font-size: 0.85rem;
+    margin-top: 4px;
+    opacity: 0.9;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+  }
+  .btn-block { width: 100%; }
+  .btn-success { background: var(--success); }
+  .btn-success:hover { background: #1e8449; }
+  .btn-print {
+    background: #34495e;
+    margin-top: 12px;
+  }
+  .btn-print:hover { background: #2c3e50; }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .timer-box.warning {
+    border-color: var(--warning);
+    background: #fef5e7;
+    color: var(--warning);
+  }
+  .timer-box.danger {
+    border-color: var(--danger);
+    background: #fdedec;
+    color: var(--danger);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.75; }
+  }
+  .question {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .question:last-child { border-bottom: none; }
+  .q-number {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-left: 8px;
+  }
+  .q-text {
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin-bottom: 12px;
+    display: inline;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-right: 36px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .option:hover { border-color: var(--accent); background: #f0faf9; }
+  .option input {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .option.selected {
+    border-color: var(--primary);
+    background: #e8f6f5;
+  }
+  .msg {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+  .msg-error {
+    background: #fdedec;
+    color: var(--danger);
+    border: 1px solid #f5b7b1;
+  }
+  .msg-info {
+    background: #eaf2f8;
+    color: var(--primary);
+    border: 1px solid #aed6f1;
+  }
+  #results { display: none; }
+  .score-card {
+    text-align: center;
+    padding: 20px;
+  }
+  .score-big {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .score-label {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+  }
+  .desc-scale {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 10px 0 16px;
+  }
+  .scale-a { background: #d5f5e3; color: #1e8449; }
+  .scale-b { background: #d6eaf8; color: #1a5276; }
+  .scale-c { background: #fdebd0; color: #b9770e; }
+  .scale-d { background: #fadbd8; color: #922b21; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: right;
+    margin: 16px 0;
+    font-size: 0.95rem;
+  }
+  .meta-item {
+    background: #f8f9fa;
+    padding: 10px 14px;
+    border-radius: 8px;
+  }
+  .meta-item strong { color: var(--primary); }
+  .review-q {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .review-q.correct { border-right: 5px solid var(--success); }
+  .review-q.wrong { border-right: 5px solid var(--danger); }
+  .review-q.unanswered { border-right: 5px solid #95a5a6; }
+  .review-ans {
+    font-size: 0.92rem;
+    margin-top: 8px;
+    color: #555;
+  }
+  .review-ans .correct-ans { color: var(--success); font-weight: 600; }
+  .page-ref {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-top: 4px;
+  }
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+  }
+  .hidden { display: none !important; }
+  /* Print styles */
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    header {
+      background: #fff !important;
+      color: #000 !important;
+      border-bottom: 2px solid #000;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .card, .timer-box, .option, .review-q, .meta-item {
+      box-shadow: none !important;
+      border: 1px solid #ccc !important;
+      background: #fff !important;
+    }
+    .btn, .timer-box, #quiz-area .btn { display: none !important; }
+    .score-big { color: #000; }
+    .desc-scale { border: 1px solid #000; background: #fff !important; color: #000 !important; }
+    .review-q.correct { border-right: 4px solid #000; }
+    .review-q.wrong { border-right: 4px solid #555; }
+    a { text-decoration: none; color: #000; }
+    .container { max-width: 100%; padding: 8px; }
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.2rem; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .score-big { font-size: 2.2rem; }
+    .options { margin-right: 20px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>آزمون مطالعات اجتماعی — درس ۷ و ۸</h1>
+    <div class="teacher">یحیائی · آموزگار پایه ششم · دبستان همت ۲</div>
+    <div class="subtitle">طلای سیاه و مصرف بهتر انرژی · زمان: ۱۰ دقیقه · ۲۰ نمره</div>
+  </header>
+
+  <div class="container">
+    <!-- ورود اطلاعات -->
+    <div id="login-card" class="card">
+      <h2 style="margin-bottom:16px;font-size:1.2rem;color:var(--primary);">ورود اطلاعات دانش‌آموز</h2>
+      <div id="login-msg" class="msg msg-error hidden"></div>
+      <div class="form-group">
+        <label for="student-name">نام و نام خانوادگی</label>
+        <input type="text" id="student-name" placeholder="مثال: علی رضایی" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="student-class">کلاس</label>
+        <input type="text" id="student-class" placeholder="مثال: ۶/۱" autocomplete="off">
+      </div>
+      <p class="msg msg-info" style="margin-top:8px;">
+        پس از شروع آزمون، تایمر ۱۰ دقیقه‌ای آغاز می‌شود. ترتیب سوالات و گزینه‌ها هر بار به‌صورت تصادفی تغییر می‌کند. پس از اتمام وقت، پاسخ‌ها به‌طور خودکار ثبت می‌شوند.
+      </p>
+      <button class="btn btn-block" id="start-btn" onclick="startQuiz()">شروع آزمون</button>
+    </div>
+
+    <!-- ناحیه آزمون -->
+    <div id="quiz-area" class="hidden">
+      <div class="timer-box" id="timer-box">
+        <span>زمان باقی‌مانده:</span>
+        <span id="timer-display">۱۰:۰۰</span>
+      </div>
+      <div class="card">
+        <div id="questions-container"></div>
+        <button class="btn btn-block btn-success" id="submit-btn" onclick="submitQuiz(false)" style="margin-top:18px;">
+          ثبت پاسخ‌ها و مشاهده کارنامه
+        </button>
+      </div>
+    </div>
+
+    <!-- کارنامه -->
+    <div id="results" class="card">
+      <div class="score-card" id="score-card"></div>
+      <div id="review-container"></div>
+      <div style="text-align:center;margin-top:20px;">
+        <button class="btn btn-print" onclick="window.print()">🖨 چاپ سیاه‌وسفید / اسکرین‌شات</button>
+        <button class="btn" style="margin-right:10px;background:#7f8c8d;" onclick="location.reload()">آزمون مجدد</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    یحیائی · آموزگار پایه ششم · دبستان همت ۲<br>
+    آزمون تعاملی مطالعات اجتماعی درس ۷ و ۸ · بر اساس کتاب درسی
+  </footer>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 1,
+    type: "mc",
+    text: "سوخت‌های فسیلی چون نفت و گاز، میراث طبیعی هستند و .......... طول می‌کشد تا این منابع در زیرزمین تشکیل شوند.",
+    options: ["میلیون‌ها سال", "صدها سال", "ده‌ها سال", "چند سال"],
+    correct: 0,
+    explain: "متن کتاب: سوخت‌های فسیلی چون نفت و گاز، میراث طبیعی هستند و میلیون‌ها سال طول می‌کشد تا این منابع در زیرزمین تشکیل شوند.",
+    page: "۴۶"
+  },
+  {
+    id: 2,
+    type: "tf",
+    text: "بیشتر دانشمندان معتقدند نفت از انباشته شدن بقایای جانوران و گیاهان در کف دریاهای قدیمی به‌وجود آمده است.",
+    options: ["صحیح", "غلط"],
+    correct: 0,
+    explain: "متن کتاب تأیید می‌کند که نفت از انباشته شدن بقایای جانوران و گیاهان در کف دریاهای قدیمی و تحت گرما و فشار زیاد طی میلیون‌ها سال به‌وجود آمده است.",
+    page: "۴۶"
+  },
+  {
+    id: 3,
+    type: "mc",
+    text: "بیشتر منابع نفتی ایران در کدام بخش‌های کشور وجود دارد؟",
+    options: ["جنوب غربی و غرب", "شمال و شمال شرقی", "مرکز و شرق", "جنوب شرقی و شمال غربی"],
+    correct: 0,
+    explain: "متن کتاب: بیشتر منابع نفتی ایران در جنوب غربی و غرب کشور وجود دارد؛ این منابع در استان خوزستان و خلیج فارس و در غرب در ایلام و کرمانشاه ذخیره شده است.",
+    page: "۴۷"
+  },
+  {
+    id: 4,
+    type: "mc",
+    text: "اولین چاه نفت ایران حدود ۱۰۰ سال پیش در کجا حفر شد و به نفت رسید؟",
+    options: ["مسجد سلیمان استان خوزستان", "عسلویه استان بوشهر", "سرخس استان خراسان رضوی", "آبادان استان خوزستان"],
+    correct: 0,
+    explain: "متن کتاب: از عمر اولین چاه نفت ایران که در مسجد سلیمان استان خوزستان حفر شد و به نفت رسید، حدود ۱۰۰ سال می‌گذرد.",
+    page: "۴۸"
+  },
+  {
+    id: 5,
+    type: "tf",
+    text: "امروزه پس از انقلاب اسلامی، همه‌ی کارهای استخراج و پالایش نفت توسط متخصصان ایرانی انجام می‌شود.",
+    options: ["صحیح", "غلط"],
+    correct: 0,
+    explain: "متن کتاب: امروزه، پس از انقلاب اسلامی، همه‌ی کارهای استخراج و پالایش نفت توسط متخصصان ایرانی انجام می‌شود.",
+    page: "۴۸"
+  },
+  {
+    id: 6,
+    type: "mc",
+    text: "بیشتر منابع گاز ایران از کدام مناطق به دست می‌آید؟",
+    options: ["جنوب و شمال شرقی", "غرب و شمال غربی", "مرکز و جنوب شرقی", "شمال و غرب"],
+    correct: 0,
+    explain: "متن کتاب: بیشتر منابع گاز ایران از جنوب (خوزستان، عسلویه و کنگان بوشهر، سرخون هرمزگان) و شمال شرقی (خانگیان سرخس در خراسان رضوی) به دست می‌آید.",
+    page: "۴۹"
+  },
+  {
+    id: 7,
+    type: "mc",
+    text: "در سال ۱۴۰۲ حدود چند درصد برق (انرژی الکتریکی) کشور از طریق برق حرارتی تولید شده است؟",
+    options: ["حدود ۸۰ درصد", "حدود ۵۰ درصد", "حدود ۳۰ درصد", "حدود ۹۵ درصد"],
+    correct: 0,
+    explain: "متن کتاب: در سال ۱۴۰۲ در کشور ما حدود ۸۰ درصد برق با انرژی الکتریکی از برق حرارتی به دست آمده است؛ یعنی برای تولید آن میلیون‌ها بشکه نفت و گاز سوزانده شده است.",
+    page: "۵۰"
+  },
+  {
+    id: 8,
+    type: "tf",
+    text: "انرژی‌های نو (قابل تجدید) برخلاف سوخت‌های فسیلی محیط‌زیست را آلوده نمی‌کنند.",
+    options: ["صحیح", "غلط"],
+    correct: 0,
+    explain: "متن کتاب: انرژی‌های نو برخلاف سوخت‌های فسیلی محیط‌زیست را آلوده نمی‌کنند؛ اما حمل و نقل نفت و گاز موجب آلودگی محیط می‌شود و سوزاندن آنها نیز هوا را آلوده می‌کند.",
+    page: "۵۱"
+  },
+  {
+    id: 9,
+    type: "mc",
+    text: "یک کیلوگرم اورانیوم معادل سوختن چند بشکه نفت انرژی تولید می‌کند؟",
+    options: ["۱۲۰۰۰ بشکه", "۱۲۰۰ بشکه", "۱۲۰ بشکه", "۱۲۰۰۰۰ بشکه"],
+    correct: 0,
+    explain: "متن کتاب: یک کیلوگرم اورانیوم معادل سوختن ۱۲۰۰۰ بشکه نفت، انرژی تولید می‌کند.",
+    page: "۵۲"
+  },
+  {
+    id: 10,
+    type: "mc",
+    text: "کدام یک از موارد زیر از توصیه‌های کتاب برای مصرف درست سوخت‌های فسیلی است؟",
+    options: [
+      "زمانی که هوا سرد است لباس گرم‌تر بپوشیم و درجه‌ی بخاری را کم کنیم",
+      "شومینه را همیشه روشن نگه داریم تا خانه گرم بماند",
+      "درها و پنجره‌ها را هنگام روشن بودن بخاری باز بگذاریم",
+      "درجه‌ی بخاری را تا حداکثر بالا ببریم و لباس سبک بپوشیم"
+    ],
+    correct: 0,
+    explain: "متن کتاب: زمانی که هوا سرد است، به جای اینکه درجه‌ی بخاری را زیاد کنیم و تنها یک پیراهن بپوشیم، لباس‌های گرم‌تر بپوشیم و درجه‌ی بخاری را کم کنیم.",
+    page: "۵۳"
+  }
+];
+
+let shuffledQuestions = [];
+let startTime = null;
+let timerInterval = null;
+let timeLeft = 600; // 10 minutes
+let studentName = "";
+let studentClass = "";
+let answers = {};
+let submitted = false;
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareQuestions() {
+  shuffledQuestions = shuffleArray(QUESTIONS).map(q => {
+    const copy = {...q};
+    if (q.type === "mc") {
+      const indices = q.options.map((_, i) => i);
+      const shuffledIndices = shuffleArray(indices);
+      copy.options = shuffledIndices.map(i => q.options[i]);
+      copy.correct = shuffledIndices.indexOf(q.correct);
+      copy.originalCorrectText = q.options[q.correct];
+    } else {
+      copy.originalCorrectText = q.options[q.correct];
+    }
+    return copy;
+  });
+}
+
+function startQuiz() {
+  const nameInput = document.getElementById("student-name");
+  const classInput = document.getElementById("student-class");
+  const msg = document.getElementById("login-msg");
+  studentName = nameInput.value.trim();
+  studentClass = classInput.value.trim();
+
+  if (!studentName || !studentClass) {
+    msg.textContent = "لطفاً نام و نام خانوادگی و کلاس را کامل وارد کنید.";
+    msg.classList.remove("hidden");
+    return;
+  }
+  msg.classList.add("hidden");
+
+  prepareQuestions();
+  answers = {};
+  submitted = false;
+  timeLeft = 600;
+  startTime = Date.now();
+
+  document.getElementById("login-card").classList.add("hidden");
+  document.getElementById("quiz-area").classList.remove("hidden");
+  renderQuestions();
+  updateTimerDisplay();
+  timerInterval = setInterval(tick, 1000);
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+  shuffledQuestions.forEach((q, idx) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.dataset.qid = q.id;
+    let optsHtml = q.options.map((opt, i) => `
+      <label class="option" data-oid="${i}">
+        <input type="radio" name="q${q.id}" value="${i}" onchange="selectOption(${q.id}, ${i}, this)">
+        <span>${opt}</span>
+      </label>
+    `).join("");
+    div.innerHTML = `
+      <span class="q-number">${idx + 1}</span>
+      <span class="q-text">${q.text}</span>
+      <div class="options">${optsHtml}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function selectOption(qid, oid, el) {
+  answers[qid] = oid;
+  const parent = el.closest(".question");
+  parent.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+  el.closest(".option").classList.add("selected");
+}
+
+function tick() {
+  timeLeft--;
+  updateTimerDisplay();
+  if (timeLeft <= 0) {
+    clearInterval(timerInterval);
+    submitQuiz(true);
+  }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const display = document.getElementById("timer-display");
+  const box = document.getElementById("timer-box");
+  display.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  box.classList.remove("warning", "danger");
+  if (timeLeft <= 60) {
+    box.classList.add("danger");
+  } else if (timeLeft <= 180) {
+    box.classList.add("warning");
+  }
+}
+
+function getDescriptiveScale(score) {
+  if (score >= 17) return { text: "خیلی خوب", cls: "scale-a" };
+  if (score >= 14) return { text: "خوب", cls: "scale-b" };
+  if (score >= 10) return { text: "قابل قبول", cls: "scale-c" };
+  return { text: "نیاز به تلاش بیشتر", cls: "scale-d" };
+}
+
+function generateTrackingCode() {
+  const t = Date.now().toString(36).toUpperCase();
+  const r = Math.random().toString(36).substring(2, 6).toUpperCase();
+  return `M78-${t.slice(-5)}-${r}`;
+}
+
+function submitQuiz(auto = false) {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const endTime = Date.now();
+  const elapsedSec = Math.floor((endTime - startTime) / 1000);
+  const elapsedMin = Math.floor(elapsedSec / 60);
+  const elapsedRem = elapsedSec % 60;
+  const timeStr = `${elapsedMin} دقیقه و ${elapsedRem} ثانیه`;
+
+  let correctCount = 0;
+  let wrongCount = 0;
+  let unansweredCount = 0;
+  const reviewHtml = [];
+
+  shuffledQuestions.forEach((q, idx) => {
+    const userAns = answers[q.id];
+    let status = "unanswered";
+    let statusText = "بی‌پاسخ";
+    if (userAns === undefined) {
+      unansweredCount++;
+    } else if (userAns === q.correct) {
+      correctCount++;
+      status = "correct";
+      statusText = "درست";
+    } else {
+      wrongCount++;
+      status = "wrong";
+      statusText = "نادرست";
+    }
+    const userText = userAns !== undefined ? q.options[userAns] : "—";
+    reviewHtml.push(`
+      <div class="review-q ${status}">
+        <strong>سوال ${idx + 1}:</strong> ${q.text}<br>
+        <div class="review-ans">
+          پاسخ شما: <strong>${userText}</strong> (${statusText})<br>
+          <span class="correct-ans">پاسخ صحیح: ${q.originalCorrectText}</span>
+        </div>
+        <div class="page-ref">توضیح: ${q.explain} · صفحه ${q.page} کتاب درسی</div>
+      </div>
+    `);
+  });
+
+  const score = correctCount * 2;
+  const scale = getDescriptiveScale(score);
+  const tracking = generateTrackingCode();
+  const now = new Date();
+  const timeStamp = now.toLocaleString("fa-IR", {
+    year: "numeric", month: "long", day: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+
+  document.getElementById("quiz-area").classList.add("hidden");
+  document.getElementById("results").style.display = "block";
+
+  const scoreCard = document.getElementById("score-card");
+  scoreCard.innerHTML = `
+    <div class="score-label">کارنامه آزمون مطالعات اجتماعی درس ۷ و ۸</div>
+    <div style="font-size:1.1rem;margin-bottom:6px;"><strong>${studentName}</strong> · کلاس ${studentClass}</div>
+    <div class="score-big">${score} <span style="font-size:1.2rem;color:#7f8c8d;">از ۲۰</span></div>
+    <div class="desc-scale ${scale.cls}">${scale.text}</div>
+    <div class="meta-grid">
+      <div class="meta-item"><strong>تعداد درست:</strong> ${correctCount}</div>
+      <div class="meta-item"><strong>تعداد نادرست:</strong> ${wrongCount}</div>
+      <div class="meta-item"><strong>بی‌پاسخ:</strong> ${unansweredCount}</div>
+      <div class="meta-item"><strong>مدت پاسخ‌گویی:</strong> ${timeStr}</div>
+      <div class="meta-item"><strong>ساعت ثبت:</strong> ${timeStamp}</div>
+      <div class="meta-item"><strong>کد پیگیری:</strong> ${tracking}</div>
+    </div>
+    ${auto ? '<p class="msg msg-info" style="margin-top:10px;">زمان آزمون به پایان رسید و پاسخ‌ها به‌طور خودکار ثبت شدند.</p>' : ''}
+    <p style="font-size:0.9rem;color:#7f8c8d;margin-top:8px;">یحیائی · آموزگار پایه ششم · دبستان همت ۲</p>
+  `;
+
+  document.getElementById("review-container").innerHTML = `
+    <h3 style="margin:20px 0 12px;color:var(--primary);font-size:1.15rem;">پاسخنامه و توضیحات</h3>
+    ${reviewHtml.join("")}
+  `;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
